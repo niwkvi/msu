@@ -70,7 +70,7 @@ int is_monotone(int k, int n, int num, int *func, int *ans) {
 			flag = true;
 
 			for (int s = 0; s < n; s++) {
-				if (sets[i][s] >= sets[j][s]) flag = false;
+				if (sets[i][s] > sets[j][s]) flag = false;
 			}
 
 			if (flag) {

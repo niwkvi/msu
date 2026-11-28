@@ -29,53 +29,34 @@ int print(FILE *f_out, int *arr, int len) {
 }
 
 int plus_1(FILE *f_out, int *arr, int len) {
-	int pos = len - 1;
-	int *temp_arr = NULL;
-
-	temp_arr = (int*)malloc(len * sizeof(int));
-	if (temp_arr == NULL) return -1;
-
-	memcpy(temp_arr, arr, len * sizeof(int));
-
-	if (temp_arr[pos] < 9) temp_arr[pos]++;
-	else {
-		do {
-			temp_arr[pos] = 0;
-			pos--;
-			temp_arr[pos]++;
-		}
-		while ((temp_arr[pos] > 9) && (pos != 0));
+	int carry = 1;
+	int *res = NULL;
+	res = (int*)calloc(len + 1, sizeof(int)); /* one extra digit for the carry: 99 + 1 = 100 */
+	if (res == NULL) return -1;
+	for (int i = len - 1; i >= 0; i--) {
+		res[i + 1] = (arr[i] + carry) % 10;
+		carry = (arr[i] + carry) / 10;
 	}
-
-	print(f_out, temp_arr, len);
-
-	free(temp_arr);
-
+	res[0] = carry;
+	if (carry) print(f_out, res, len + 1);
+	else print(f_out, res + 1, len);
+	free(res);
 	return 0;
 }
 
 int minus_1(FILE *f_out, int *arr, int len) {
 	int pos = len - 1;
-	int *temp_arr = NULL;
-
-	temp_arr = (int*)malloc(len * sizeof(int));
-	if (temp_arr == NULL) return -1;
-
-	memcpy(temp_arr, arr, len * sizeof(int));
-
-	if (temp_arr[pos] > 0) temp_arr[pos]--;
+	int *res = NULL;
+	res = (int*)malloc(len * sizeof(int));
+	if (res == NULL) return -1;
+	memcpy(res, arr, len * sizeof(int));
+	while (pos >= 0 && res[pos] == 0) res[pos--] = 9;
+	if (pos < 0) fprintf(f_out, "1 -1\n"); /* 0 - 1 */
 	else {
-		do {
-			temp_arr[pos] = 9;
-			pos--;
-			temp_arr[pos]--;
-		} while ((temp_arr[pos] < 0) && (pos != 0));
+		res[pos]--;
+		print(f_out, res, len);
 	}
-	
-	print(f_out, temp_arr, len);
-
-	free(temp_arr);
-
+	free(res);
 	return 0;
 }
 

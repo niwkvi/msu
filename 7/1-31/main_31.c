@@ -2,7 +2,6 @@
 #include <stdlib.h>
 #include "odu_31.h"
 #include "funks_31.h"
-#include "draw_graph.h"
 
 double *xs = NULL;
 double *ys = NULL;

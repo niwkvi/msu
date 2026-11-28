@@ -50,6 +50,8 @@ def stringToTokens(expression: str) -> list | None:
             word = expression[i:j]
             tokenList.append(('num', word))
             i = j
+        else:
+            return None  # unknown character
     return tokenList
 
 

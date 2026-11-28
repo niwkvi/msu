@@ -9,6 +9,8 @@ private:
 public:
     explicit MemoryManager(size_t sz): _size(sz) {}
 
+    virtual ~MemoryManager() = default;
+
     size_t size() const {
         return _size;
     }

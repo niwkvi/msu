@@ -6,7 +6,9 @@ def stripOp(left: list, operator: tuple, right: list):
         if len(right) == 1 and right[0] == ('num', '0'):
             return left
         elif len(left) == 1 and left[0] == ('num', '0'):
-            return [operator, *right]
+            if operator[1] == '+':
+                return right
+            return [operator, *right] if len(right) == 1 else [operator, ('(', None), *right, (')', None)]
         else:
             newLeft = [('(', None)] + left + [(')', None)] if len(left) > 1 else left
             newRight = [('(', None)] + right + [(')', None)] if len(right) > 1 else right
@@ -38,7 +40,7 @@ def stripOp(left: list, operator: tuple, right: list):
 
     elif operator[1] == '^':
         if len(left) == 1 and left[0] == ('num', '1'):
-            return ['num', '1']
+            return [('num', '1')]
         elif len(right) == 1 and right[0] == ('num', '0'):
             if len(left) == 1 and left[0] == ('num', '0'):
                 return None
@@ -128,9 +130,10 @@ def findDerivative(tree: list, var: str) -> list:
                            stripOp(list(deepflatten(tree[2], types=list)), tree[1], first))
 
         elif len(tree) == 3 and tree[1][1] == '/':
+            # (u/v)' = (u'v - uv') / v^2
             return stripOp(
-                stripOp(stripOp(list(deepflatten(tree[0], types=list)), ('bin2', '*'), second), ('bin1', '-'),
-                        stripOp(list(deepflatten(tree[2], types=list)), ('bin2', '*'), first)), tree[1],
+                stripOp(stripOp(first, ('bin2', '*'), list(deepflatten(tree[2], types=list))), ('bin1', '-'),
+                        stripOp(list(deepflatten(tree[0], types=list)), ('bin2', '*'), second)), tree[1],
                 stripOp(list(deepflatten(tree[2], types=list)), ('bin3', '^'), [('num', '2')]))
 
         elif len(tree) == 3 and tree[1][1] == '^':

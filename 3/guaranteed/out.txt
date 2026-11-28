@@ -1,0 +1,35 @@
+E....E....E          : Process 13
+.E....E....E..E..E   : Process 4
+..E....E             : Process 12
+...E....E...E..E..EE : Process 7
+....E....E...E..E    : Process 3
+
+Detailed information:
+
+Process 13:
+- Burst time: 3
+- Waiting time: 8
+- Turn around time: 11
+
+Process 4:
+- Burst time: 5
+- Waiting time: 13
+- Turn around time: 18
+
+Process 12:
+- Burst time: 2
+- Waiting time: 6
+- Turn around time: 8
+
+Process 7:
+- Burst time: 6
+- Waiting time: 14
+- Turn around time: 20
+
+Process 3:
+- Burst time: 4
+- Waiting time: 13
+- Turn around time: 17
+
+Average waiting time: 10.80
+Average turn around time: 14.80

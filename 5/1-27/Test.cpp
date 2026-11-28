@@ -16,8 +16,6 @@ void Test::testDijkstra(Graph &graph, bool checkFW, bool checkAns, bool print, b
     cout << "Dijkstra Time: " << t3 << " ms." << endl;
 
     if (print) {
-        dijkstra.print();
-
         ofstream f1;
         f1.open("table1.csv", ios_base::app);
 
@@ -30,8 +28,6 @@ void Test::testDijkstra(Graph &graph, bool checkFW, bool checkAns, bool print, b
     }
 
     if (compare) {
-        dijkstra.print();
-
         ofstream f1;
         f1.open("table11.csv", ios_base::app);
 
@@ -46,6 +42,7 @@ void Test::testDijkstra(Graph &graph, bool checkFW, bool checkAns, bool print, b
     if (checkFW) {
         cout << "FW is checking..." << endl;
 
+        dijkstra.print();
         FW fw(graph);
         fw.solve();
         fw.print();
@@ -78,8 +75,6 @@ void Test::testDijkstraOpt(Graph &graph, bool checkFW, bool checkAns, bool print
     cout << "DijkstraOpt Time: " << t3 << " ms." << endl;
 
     if (print) {
-        dijkstraOpt.print();
-
         ofstream f2;
         f2.open("table2.csv", ios_base::app);
 
@@ -92,8 +87,6 @@ void Test::testDijkstraOpt(Graph &graph, bool checkFW, bool checkAns, bool print
     }
 
     if (compare) {
-        dijkstraOpt.print();
-
         ofstream f2;
         f2.open("table22.csv", ios_base::app);
 
@@ -108,6 +101,7 @@ void Test::testDijkstraOpt(Graph &graph, bool checkFW, bool checkAns, bool print
     if (checkFW) {
         cout << "FW is checking..." << endl;
 
+        dijkstraOpt.print();
         FW fw(graph);
         fw.solve();
         fw.print();

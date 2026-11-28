@@ -8,11 +8,12 @@ int input(FILE *f_in, int *x) {
 	return 0;
 }
 
-int find_pos(int x, int *pos) {
+void find_pos(int x, int *pos) {
+	unsigned int u = (unsigned int)x; /* unsigned shift, so negative numbers terminate too */
 	*pos = -1;
-	
-	while (x != 0) {
-		x = x >> 1;
+
+	while (u != 0) {
+		u = u >> 1;
 		(*pos)++;
 	}
 }

@@ -29,90 +29,44 @@ int input(FILE *f_in, Point **point, int *num) {
 	return 0;
 }
 
+double dist(Point a, double x, double y) {
+	return sqrt((a.x - x) * (a.x - x) + (a.y - y) * (a.y - y));
+}
+
+/* candidate circle (x, y, r): keep it if it covers every point and is smaller than the best so far */
+void try_circle(Point *point, int num, double x, double y, double r, Circle *circle) {
+	for (int k = 0; k < num; k++) {
+		if (dist(point[k], x, y) > r + 1e-9) return;
+	}
+	if (circle->r < 0 || r < circle->r) {
+		circle->x = x;
+		circle->y = y;
+		circle->r = r;
+	}
+}
+
 void find_min_circle(Point *point, Circle *circle, int num) {
-	int check = 0;
-	double temp_x = 0, temp_y = 0, temp_r = 0, temp_d = 0, area = 0, z = 0;
-
-	circle->x = 0;
-	circle->y = 0;
-	circle->r = -1;
-
-	if (num == 1) {
-		circle->r = 0;
-		circle->x = point[0].x;
-		circle->y = point[0].y;
-	}
-	else if (num == 2) {
-		circle->r = sqrt((point[0].x - point[1].x) * (point[0].x - point[1].x) + (point[0].y - point[1].y) * (point[0].y - point[1].y)) / 2;
-		circle->x = (point[0].x + point[1].x) / 2;
-		circle->y = (point[0].y + point[1].y) / 2;
-	}
-	else {
-		for (int i = 0; i < num - 1; i++) {
-			for (int j = i + 1; j < num; j++) {
-				temp_r = sqrt((point[i].x - point[j].x) * (point[i].x - point[j].x) + (point[i].y - point[j].y) * (point[i].y - point[j].y)) / 2;
-				temp_x = (point[i].x + point[j].x) / 2;
-				temp_y = (point[i].y + point[j].y) / 2;
-				check = 0;
-
-				for (int k = 0; k < num; k++) {
-					temp_d = sqrt((temp_x - point[k].x) * (temp_x - point[k].x) + (temp_y - point[k].y) * (temp_y - point[k].y));
-					if (temp_d > temp_r) {
-						check = 1;
-						break;
-					}
-				}
-
-				if ((check == 0) && ((circle->r == -1) || (temp_r < circle->r))) {
-					circle->r = temp_r;
-					circle->x = temp_x;
-					circle->y = temp_y;
-				}
-			}
+	circle->x = point[0].x;
+	circle->y = point[0].y;
+	circle->r = num == 1 ? 0 : -1;
+	/* circles with two points as a diameter */
+	for (int i = 0; i < num - 1; i++) {
+		for (int j = i + 1; j < num; j++) {
+			double x = (point[i].x + point[j].x) / 2, y = (point[i].y + point[j].y) / 2;
+			try_circle(point, num, x, y, dist(point[i], x, y), circle);
 		}
-		for (int i = 0; i < num - 2; i++) {
-			for (int j = i + 1; j < num - 1; j++) {
-				for (int k = j + 1; k < num; k++) {
-					area = ((point[j].x - point[i].x) * (point[k].y - point[i].y) - (point[j].y - point[i].y) * (point[k].x - point[i].x)) / 2;
-					(area < 0) ? area *= -1 : area;
-
-					if (area != 0) {
-						if (point[i].x == point[j].x) {
-							temp_y = (point[i].y + point[j].y) / 2;
-							temp_x = (point[k].y - point[j].y) / (point[k].x - point[j].x) * (point[j].y + point[k].y) / 2 + (point[j].y + point[k].y) / 2 - (point[k].y - point[j].y) / (point[k].x - point[j].x) * (point[j].y + point[i].y) / 2;
-						}
-						else if (point[j].x == point[k].x) {
-							temp_y = (point[j].y + point[k].y) / 2;
-							temp_x = (point[k].y - point[i].y) / (point[k].x - point[i].x) * (point[i].y + point[k].y) / 2 + (point[i].y + point[k].y) / 2 - (point[k].y - point[i].y) / (point[k].x - point[i].x) * (point[j].y + point[k].y) / 2;
-						}
-						else if (point[i].x == point[k].x) {
-							temp_y = (point[k].y - point[j].y) / (point[k].x - point[j].x) * (point[j].y + point[k].y) / 2 + (point[j].y + point[k].y) / 2 - (point[k].y - point[j].y) / (point[k].x - point[j].x) * (point[j].y + point[i].y) / 2;
-							temp_x = (point[i].y + point[j].y) / 2;
-						}
-						else {			
-							temp_y = ((point[j].x * point[j].x + point[j].y * point[j].y - point[i].x * point[i].x - point[i].y * point[i].y) * (point[k].x - point[i].x) - (point[k].x * point[k].x + point[k].y * point[k].y - point[i].x * point[i].x - point[i].y * point[i].y) * (point[j].x - point[i].x)) / (2 * ((point[i].y - point[k].y) * (point[j].x - point[i].x) - (point[i].y - point[j].y) * (point[k].x - point[i].x)));
-							temp_x = (point[j].x * point[j].x + point[j].y * point[j].y - point[i].x * point[i].x - point[i].y * point[i].y + (2 * point[i].y - 2 * point[j].y) * temp_y) / (2 * point[j].x - 2 * point[i].x);
-						}
-
-						temp_r = sqrt((point[i].x - temp_x) * (point[i].x - temp_x) + (point[i].y - temp_y) * (point[i].y - temp_y));
-						check = 0;
-					}
-					else break;
-
-					for (int d = 0; d < num; d++) {
-						temp_d = sqrt((temp_x - point[d].x) * (temp_x - point[d].x) + (temp_y - point[d].y) * (temp_y - point[d].y));
-
-						if (temp_d > temp_r) {
-							check = 1;
-							break;
-						}
-					}
-					if ((check == 0) && ((circle->r == -1) || (temp_r < circle->r))) {
-						circle->r = temp_r;
-						circle->x = temp_x;
-						circle->y = temp_y;
-					}
-				}
+	}
+	/* circumcircles of three points */
+	for (int i = 0; i < num - 2; i++) {
+		for (int j = i + 1; j < num - 1; j++) {
+			for (int k = j + 1; k < num; k++) {
+				Point a = point[i], b = point[j], c = point[k];
+				double d = 2 * (a.x * (b.y - c.y) + b.x * (c.y - a.y) + c.x * (a.y - b.y));
+				if (fabs(d) < 1e-12) continue; /* collinear */
+				double a2 = a.x * a.x + a.y * a.y, b2 = b.x * b.x + b.y * b.y, c2 = c.x * c.x + c.y * c.y;
+				double x = (a2 * (b.y - c.y) + b2 * (c.y - a.y) + c2 * (a.y - b.y)) / d;
+				double y = (a2 * (c.x - b.x) + b2 * (a.x - c.x) + c2 * (b.x - a.x)) / d;
+				try_circle(point, num, x, y, dist(a, x, y), circle);
 			}
 		}
 	}

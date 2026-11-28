@@ -5,7 +5,7 @@ using namespace std::chrono;
 
 #include "TableTest.h"
 
-size_t size = 0;
+size_t elemSize = 0;
 
 void TableTest::insertByKeyTest(Table &table, int num) {
     cout << "-INSERT-BY-KEY-TEST-" << endl;
@@ -28,7 +28,7 @@ void TableTest::insertByKeyTest(Table &table, int num) {
             exit(1);
         }
 
-        if (temp != nullptr && *(int*)temp->getElement(size) != i) {
+        if (temp != nullptr && *(int*)temp->getElement(elemSize) != i) {
             cout << "The element that has been found does not equal the element that has been inserted\n";
             exit(1);
         }
@@ -52,8 +52,8 @@ void TableTest::insertByKeyTest(Table &table, int num) {
             exit(1);
         }
 
-        if ((i % 2 == 0 && *(int*)temp->getElement(size) != i) ||
-            (i % 2 == 1 && (memcmp(temp->getElement(size), elem, sizeof(size))) != 0)) {
+        if ((i % 2 == 0 && *(int*)temp->getElement(elemSize) != i) ||
+            (i % 2 == 1 && (memcmp(temp->getElement(elemSize), elem, sizeof(elemSize))) != 0)) {
             cout << "The element that has been found does not equal the element that has been inserted\n";
             exit(1);
         }
@@ -168,7 +168,7 @@ void TableTest::removeTest(Table &table, int num) {
 
     Container::Iterator* temp = table.newIterator();
 
-    while (temp->getElement(size) != nullptr) {
+    while (temp->getElement(elemSize) != nullptr) {
         table.remove(temp);
     }
 
@@ -183,9 +183,9 @@ void TableTest::removeTest(Table &table, int num) {
     temp = table.newIterator();
 
     while (true) {
-        if (temp->getElement(size) == nullptr) break;
+        if (temp->getElement(elemSize) == nullptr) break;
 
-        int elem = *(int*)temp->getElement(size);
+        int elem = *(int*)temp->getElement(elemSize);
 
         if (elem % 2 == 0 && temp->hasNext()) temp->goToNext();
         else if (elem % 2 == 1) table.remove(temp);
@@ -209,7 +209,7 @@ void TableTest::removeTest(Table &table, int num) {
 
     temp = table.newIterator();
 
-    while (temp->getElement(size) != nullptr) {
+    while (temp->getElement(elemSize) != nullptr) {
         table.remove(temp);
     }
 
@@ -323,7 +323,7 @@ void TableTest::sizeTest(Table &table, int num) {
             exit(1);
         }
 
-        if (temp->getElement(size) == nullptr || size != sizeof(int)) {
+        if (temp->getElement(elemSize) == nullptr || elemSize != sizeof(int)) {
             cout << "Error2\n";
             exit(1);
         }
@@ -337,14 +337,14 @@ void TableTest::sizeTest(Table &table, int num) {
             exit(1);
         }
 
-        if (temp->getElement(size) == nullptr || size != sizeof(long long int)) {
+        if (temp->getElement(elemSize) == nullptr || elemSize != sizeof(long long int)) {
             cout << "Error2\n";
             exit(1);
         }
     }
 
     if (table.size() != num) {
-        cout << "The size of the table is not correct\n";
+        cout << "The elemSize of the table is not correct\n";
         exit(1);
     }
 

@@ -1,0 +1,40 @@
+EEEEE                : Process 4
+.....EE              : Process 12
+.......EEE           : Process 13
+..........EEEE       : Process 3
+..............EEEEEE : Process 7
+
+Detailed information:
+
+Process 4:
+- Burst time: 5
+- Waiting time: 0
+- Turn around time: 5
+- Priority: 1
+
+Process 12:
+- Burst time: 2
+- Waiting time: 5
+- Turn around time: 7
+- Priority: 1
+
+Process 13:
+- Burst time: 3
+- Waiting time: 7
+- Turn around time: 10
+- Priority: 2
+
+Process 3:
+- Burst time: 4
+- Waiting time: 10
+- Turn around time: 14
+- Priority: 3
+
+Process 7:
+- Burst time: 6
+- Waiting time: 14
+- Turn around time: 20
+- Priority: 4
+
+Average waiting time: 7.20
+Average turn around time: 11.20

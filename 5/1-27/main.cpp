@@ -22,6 +22,20 @@ int main() {
     f1.close();
     f2.close();
 
+    // correctness check on one graph: Dijkstra and DijkstraOpt vs Floyd-Warshall,
+    // writes outDijkstra.txt, outDijkstraOpt.txt and outFW.txt for this graph
+    {
+        cout << "Check" << endl;
+        cout << "--------------------------------------------------------------" << endl;
+
+        Graph graph(1000);
+        graph.generate(1000, 0.5);
+
+        test.testDijkstra(graph, true, false, false, false);
+        test.testDijkstraOpt(graph, true, false, false, false);
+        cout << "--------------------------------------------------------------" << endl;
+    }
+
     if (test1) {
         cout << "Test 1" << endl;
         cout << "--------------------------------------------------------------" << endl;

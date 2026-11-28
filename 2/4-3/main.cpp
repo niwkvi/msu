@@ -24,23 +24,22 @@ int input(FILE *f_in, int *n, int *num, char **conj) {
 	return 0;
 }
 
-void blake_2(int n, int num, char *conj) {
-	int str_num = num - 1;
+bool absorbs(int n, const char *a, const char *b) {
+	for (int j = 0; j < n; j++) {
+		if (a[j] != '*' && a[j] != b[j]) return false;
+	}
+	return true;
+}
 
-	while (str_num != 0) {
-		for (int i = 0; i < num; i++) {
-			if (i != str_num) {
-				for (int j = 0; j < n; j++) {
-					if ((*(conj + str_num * n + j) != '*') && (*(conj + str_num * n + j) != '3')) {
-						if (*(conj + str_num * n + j) != *(conj + i * n + j)) break;
-						if (j == n - 1) {
-							for (int k = 0; k < n; k++) *(conj + i * n + k) = '3';
-						}
-					}
-				}
+void blake_2(int n, int num, char *conj) {
+	for (int i = 0; i < num; i++) {
+		for (int k = 0; k < num; k++) {
+			char *a = conj + k * n, *b = conj + i * n;
+			if (k == i || a[0] == '3' || b[0] == '3') continue;
+			if (absorbs(n, a, b) && (!absorbs(n, b, a) || k < i)) {
+				for (int j = 0; j < n; j++) b[j] = '3';
 			}
 		}
-		str_num--;
 	}
 }
 
@@ -51,7 +50,7 @@ int sort(int n, int num, char *conj) {
 
 	for (int i = num - 2; i >= 0; i--) {
 		for (int k = num - 1; k >= i + 1; k--) {
-			if (*(conj + i * n + 1) != '3') {
+			if (*(conj + i * n) != '3') {
 				for (int j = n - 1; j >= 0; j--) {
 					if (((*(conj + i * n + j) == '1') && (*(conj + k * n + j) == '0')) || 
 						((*(conj + i * n + j) == '*') && (*(conj + k * n + j) == '0')) || 
@@ -76,13 +75,13 @@ void output(FILE *f_out, int n, int num, char *conj) {
 	int count = 0, temp_num = num;
 
 	for (int i = 0; i < num; i++) {
-		if (*(conj + i * n + 1) == '3') temp_num--;
+		if (*(conj + i * n) == '3') temp_num--;
 	}
 
 	fprintf(f_out, "%d %d\n", n, temp_num);
 
 	for (int i = 0; i < num; i++) {
-		if (*(conj + i * n + 1) != '3') {
+		if (*(conj + i * n) != '3') {
 			for (int j = 0; j < n; j++) fprintf(f_out, "%c", *(conj + i * n + j));
 			if (i < num - 1) fprintf(f_out, "\n");
 		}

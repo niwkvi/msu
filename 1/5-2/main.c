@@ -2,6 +2,10 @@
 #include <stdlib.h>
 #include <math.h>
 
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+
 #pragma warning (disable: 4996)
 
 typedef struct Point {
@@ -25,27 +29,24 @@ int input(FILE *f_in, Point **point, int *num) {
 	return 0;
 }
 
-int find_cross_prod(Point p1, Point p2, Point p3) {
+double find_cross_prod(Point p1, Point p2, Point p3) {
 	return ((p3.x - p2.x) * (p1.y - p2.y)) - ((p3.y - p2.y) * (p1.x - p2.x));
 }
 
 int is_convex(Point *point, int num) {
-	int ans = 1, check1  = 0, check2 = 0;
-	double cross_prod = 0;
-
+	int check1 = 0, check2 = 0;
+	double cross_prod = 0, turn = 0;
 	for (int i = 0; i < num; i++) {
-		int j = (i + 1) % num;
-		int k = (i + 2) % num;
-
-		cross_prod = find_cross_prod(point[i], point[j], point[k]);
-
+		Point a = point[i], b = point[(i + 1) % num], c = point[(i + 2) % num];
+		cross_prod = find_cross_prod(a, b, c);
 		if (cross_prod < 0) check1 = 1;
 		else if (cross_prod > 0) check2 = 1;
-		
-		if ((check1 == 1) && (check2 == 1)) ans = 0;
+		/* exterior angle at b */
+		turn += atan2((b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x),
+		              (b.x - a.x) * (c.x - b.x) + (b.y - a.y) * (c.y - b.y));
 	}
-
-	return ans;
+	if (check1 && check2) return 0;
+	return fabs(fabs(turn) - 2 * M_PI) < 1e-6;
 }
 
 int main(int argc, char *argv[]) {

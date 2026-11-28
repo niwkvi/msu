@@ -13,6 +13,8 @@ class Container {
 protected:
     MemoryManager &_memory;
 public:
+    virtual ~Container() = default;
+
     // Базовый класс для исключений, которые запускает контейнер
     struct Error {
         char msg[256];
@@ -23,6 +25,8 @@ public:
 
     class Iterator {
     public:
+        virtual ~Iterator() = default;
+
         // Возвращает явно указатель на элемент, на который указывает итератор в данный момент.
         // Неявно возвращает размер данных.
         // Если итератор показывает за пределы контейнера (например, удален последний элемент), возвращает NULL.

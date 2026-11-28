@@ -84,7 +84,7 @@ Dir* next_dir(char* path, Dir* dir, int dir_index, int* next_dir_index, int file
 	int i = dir_index, k = 0;
 	char dir_name[33];
 
-	for (i; i < (dir_index + 32) && path[i] != '/' && path[i] != '\0'; i++, k++) {
+	for (; i < (dir_index + 32) && path[i] != '/' && path[i] != '\0'; i++, k++) {
 		if (((path[i] >= 'a') && (path[i] <= 'z')) ||
 			((path[i] >= 'A') && (path[i] <= 'Z')) ||
 			((path[i] >= '0') && (path[i] <= '9')) ||
@@ -152,6 +152,9 @@ Dir* next_dir(char* path, Dir* dir, int dir_index, int* next_dir_index, int file
 
 		return dir->children[dir->children_num - 1];
 	}
+
+	// name longer than 32 characters
+	return NULL;
 }
 
 int create_dir(const char* path) {

@@ -1,7 +1,16 @@
+import os
+import urllib.request
+
 import numpy as np
 
+# the MNIST file TensorFlow/Keras uses (11 MB), downloaded on the first run
+MNIST_URL = 'https://storage.googleapis.com/tensorflow/tf-keras-datasets/mnist.npz'
 
-def load_data(path='mnist.npz'):
+
+def load_data(path='data/mnist.npz'):
+    if not os.path.exists(path):
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        urllib.request.urlretrieve(MNIST_URL, path)
     with np.load(path, allow_pickle=True) as f:
         x_train, y_train = f['x_train'], f['y_train']
         x_test, y_test = f['x_test'], f['y_test']
@@ -9,7 +18,7 @@ def load_data(path='mnist.npz'):
     return (x_train, y_train), (x_test, y_test)
 
 
-(x_train, y_train), (x_test, y_test) = load_data(path='mnist.npz')
+(x_train, y_train), (x_test, y_test) = load_data(path='data/mnist.npz')
 
 
 class MyFirstClassifier(object):
@@ -25,7 +34,7 @@ class MyFirstClassifier(object):
         pred_ans = []
 
         for pred_x in (x_test.astype(np.float32) / 255.):
-            min_dist = np.Inf
+            min_dist = np.inf
             ans = -1
 
             for x, y in zip(self.x_train, self.y_train):

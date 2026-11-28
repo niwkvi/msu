@@ -8,18 +8,26 @@ def splitBraces(tokenList: list) -> (list, bool):
 
 
 def splitBinOperation(tokenList: list, priority: int) -> (list, bool):
-    braceCounter = 0
+    # + - and * / are left-associative: split at the last top-level operator (a-b-c = (a-b)-c);
+    # ^ is right-associative: split at the first one (a^b^c = a^(b^c))
+    braceCounter, split = 0, None
     for i in range(len(tokenList)):
         if tokenList[i][0] == '(':
             braceCounter += 1
         elif tokenList[i][0] == ')':
             braceCounter -= 1
-        elif tokenList[i][0] == 'bin' + str(priority):
-            if braceCounter == 0:
-                if priority == 1 and i == 0:
-                    return [[('num', '0')], tokenList[i], tokenList[i + 1:]], True
-                return [tokenList[:i], tokenList[i], tokenList[i + 1:]], True
-    return tokenList, False
+        elif tokenList[i][0] == 'bin' + str(priority) and braceCounter == 0:
+            # a sign at the start or right after another operator is a unary minus/plus, not a split point
+            if priority == 1 and i > 0 and tokenList[i - 1][0] in ('bin1', 'bin2', 'bin3', '('):
+                continue
+            split = i
+            if priority == 3:
+                break
+    if split is None:
+        return tokenList, False
+    if priority == 1 and split == 0:
+        return [[('num', '0')], tokenList[0], tokenList[1:]], True
+    return [tokenList[:split], tokenList[split], tokenList[split + 1:]], True
 
 
 def splitFun(tokenList: list) -> (list, bool):
