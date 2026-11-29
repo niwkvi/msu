@@ -8,7 +8,7 @@
 using namespace std;
 
 class Test {
-public:
+  public:
     void testDijkstra(Graph &graph, bool checkFW, bool checkAns, bool print, bool compare);
     void testDijkstraOpt(Graph &graph, bool checkFW, bool checkAns, bool print, bool compare);
 };

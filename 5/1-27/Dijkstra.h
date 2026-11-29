@@ -3,7 +3,7 @@
 #include "Graph.h"
 
 class Dijkstra {
-public:
+  public:
     int count;
     int graphSize;
     int startingVertex;

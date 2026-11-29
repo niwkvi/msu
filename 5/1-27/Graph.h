@@ -16,7 +16,7 @@
 using namespace std;
 
 class Graph {
-public:
+  public:
     int graphSize;
     int startingVertex;
     double graphDensity;

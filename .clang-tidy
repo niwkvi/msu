@@ -1,0 +1,18 @@
+# Статический анализ задач на C и C++, предупреждения компилятора приходят как clang-diagnostic-*
+Checks: >
+  -*,
+  clang-diagnostic-*,
+  clang-analyzer-*,
+  -clang-analyzer-unix.Stream,
+  -clang-analyzer-unix.Malloc,
+  -clang-analyzer-optin.*,
+  -clang-analyzer-security.insecureAPI.*,
+  bugprone-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-narrowing-conversions,
+  -bugprone-implicit-widening-of-multiplication-result,
+  -bugprone-unchecked-string-to-number-conversion,
+  -bugprone-multi-level-implicit-pointer-conversion,
+  -bugprone-signed-bitwise
+WarningsAsErrors: '*'
+HeaderFilterRegex: '.*'

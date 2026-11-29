@@ -22,8 +22,8 @@ int main() {
     f1.close();
     f2.close();
 
-    // correctness check on one graph: Dijkstra and DijkstraOpt vs Floyd-Warshall,
-    // writes outDijkstra.txt, outDijkstraOpt.txt and outFW.txt for this graph
+    // Проверка на одном графе: Дейкстра и DijkstraOpt против Флойда-Уоршелла,
+    // расстояния пишутся в outDijkstra.txt, outDijkstraOpt.txt и outFW.txt
     {
         cout << "Check" << endl;
         cout << "--------------------------------------------------------------" << endl;

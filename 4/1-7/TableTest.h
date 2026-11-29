@@ -3,7 +3,7 @@
 #include "Table.h"
 
 class TableTest {
-public:
+  public:
     static void insertByKeyTest(Table &table, int num);
     static void findByKeyTest(Table &table, int num);
     static void removeByKeyTest(Table &table, int num);

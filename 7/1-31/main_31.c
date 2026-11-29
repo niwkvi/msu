@@ -7,18 +7,21 @@ double *xs = NULL;
 double *ys = NULL;
 double *ys_real = NULL;
 
-// y'' + p(x)y'+ q(x)y = f(x, y)
-// y(x0) = y0_main
-// y(x1) = y1_main
-// [x0, x1]
+// Задача: y'' + p(x)y' + q(x)y = f(x, y), y(x0) = y0_main, y(x1) = y1_main на [x0, x1]
 
 int errors(int error_code) {
-    if (error_code == -1) fprintf(stderr, "Can't open the input file\n");
-    else if (error_code == -2) fprintf(stderr, "Not enough input values\n");
-    else if (error_code == -3) fprintf(stderr, "n and eps have to be > 0\n");
-    else if (error_code == -4) fprintf(stderr, "x1 has to be > x0\n");
-    else if (error_code == -5) fprintf(stderr, "Can't open the output file\n");
-    else if (error_code == -6) fprintf(stderr, "Can't allocate memory\n");
+    if (error_code == -1)
+        fprintf(stderr, "Can't open the input file\n");
+    else if (error_code == -2)
+        fprintf(stderr, "Not enough input values\n");
+    else if (error_code == -3)
+        fprintf(stderr, "n and eps have to be > 0\n");
+    else if (error_code == -4)
+        fprintf(stderr, "x1 has to be > x0\n");
+    else if (error_code == -5)
+        fprintf(stderr, "Can't open the output file\n");
+    else if (error_code == -6)
+        fprintf(stderr, "Can't allocate memory\n");
     return -1;
 }
 
@@ -28,9 +31,12 @@ int input(char *in_filename, double *x0, double *x1, double *y0, double *y1, int
 
     int input_count = fscanf(in_file, "%lf %lf %lf %lf %d %lf", x0, x1, y0, y1, n, eps);
 
-    if (input_count != 6) return errors(-2);
-    else if (*n <= 0 || *eps <= 0) return errors(-3);
-    else if (*x1 <= *x0) return errors(-4);
+    if (input_count != 6)
+        return errors(-2);
+    else if (*n <= 0 || *eps <= 0)
+        return errors(-3);
+    else if (*x1 <= *x0)
+        return errors(-4);
 
     fclose(in_file);
 
@@ -42,7 +48,8 @@ int output(char *out_filename, int n, int best_n) {
     if (out_file == NULL) return errors(-5);
 
     fprintf(out_file, "%d\n", get_iter_num());
-    for (int i = 0; i <= best_n; i += best_n / n) fprintf(out_file, "%lf %lf\n", xs[i], ys[i]);
+    int step = best_n / n > 0 ? best_n / n : 1;
+    for (int i = 0; i <= best_n; i += step) fprintf(out_file, "%lf %lf\n", xs[i], ys[i]);
 
     fclose(out_file);
 
@@ -50,9 +57,9 @@ int output(char *out_filename, int n, int best_n) {
 }
 
 int new_mem(int best_n) {
-    xs = (double*)calloc((best_n + 1), sizeof(double));
-    ys = (double*)calloc((best_n + 1), sizeof(double));
-    ys_real = (double*)calloc((best_n + 1), sizeof(double));
+    xs = (double *)calloc((best_n + 1), sizeof(double));
+    ys = (double *)calloc((best_n + 1), sizeof(double));
+    ys_real = (double *)calloc((best_n + 1), sizeof(double));
 
     if (xs == NULL || ys == NULL || ys_real == NULL) return errors(-6);
 
@@ -112,6 +119,6 @@ int main() {
     printf("Success!\n");
 
     free_mem();
-    
+
     return 0;
 }

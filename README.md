@@ -10,6 +10,14 @@
 cc main.c -o main -lm && ./main in.txt out.txt
 ```
 
+## Проверка кода
+
+Линтеры и форматирование: ruff для Python, clang-format и clang-tidy для C и C++. Запуск:
+
+```sh
+uvx pre-commit run --all-files
+```
+
 # Семестр 1. Простые алгоритмы
 
 **Раздел 1. Обработка последовательностей**

@@ -4,7 +4,7 @@
 
 #include "lss_17_04.h"
 
-#pragma warning (disable: 4996)
+#pragma warning(disable : 4996)
 
 int n = 0;
 double *A = NULL, *B = NULL, *X = NULL, *tmp = NULL;
@@ -16,11 +16,16 @@ char *out_filename = "lss_17_04_out.txt";
 
 void errors(int error_id) {
     if (flag_errors) {
-        if (error_id == -2) fprintf(stderr, "Memory Allocation Error");
-        else if (error_id == -3) fprintf(stderr, "Command Line Error");
-        else if (error_id == -4) fprintf(stderr, "Input Data Error");
-        else if (error_id == -5) fprintf(stderr, "Output Data Error");
-        else if (error_id == -6) fprintf(stderr, "-h or -?");
+        if (error_id == -2)
+            fprintf(stderr, "Memory Allocation Error");
+        else if (error_id == -3)
+            fprintf(stderr, "Command Line Error");
+        else if (error_id == -4)
+            fprintf(stderr, "Input Data Error");
+        else if (error_id == -5)
+            fprintf(stderr, "Output Data Error");
+        else if (error_id == -6)
+            fprintf(stderr, "-h or -?");
     }
 }
 
@@ -32,10 +37,10 @@ void mem_free() {
 }
 
 void mem_alloc() {
-    A = (double*)calloc(n * n, sizeof(double));
-    B = (double*)calloc(n, sizeof(double));
-    X = (double*)calloc(n, sizeof(double));
-    tmp = (double*)malloc(lss_memsize_17_04(n));
+    A = (double *)calloc(n * n, sizeof(double));
+    B = (double *)calloc(n, sizeof(double));
+    X = (double *)calloc(n, sizeof(double));
+    tmp = (double *)malloc(lss_memsize_17_04(n));
 
     if (A == NULL || B == NULL || X == NULL || tmp == NULL) {
         mem_free();
@@ -79,23 +84,27 @@ int len(const char *str) {
 void parse_command_line(int argc, char *argv[]) {
     for (int i = 1; i < argc; i++) {
         if (argv[i][0] == '-' && len(argv[i]) == 2) {
-            if (argv[i][1] == 'd') flag_debug = 1;
-            else if (argv[i][1] == 'e') flag_errors = 1;
-            else if (argv[i][1] == 'p') flag_matrix = 1;
-            else if (argv[i][1] == 't') flag_time = 1;
+            if (argv[i][1] == 'd')
+                flag_debug = 1;
+            else if (argv[i][1] == 'e')
+                flag_errors = 1;
+            else if (argv[i][1] == 'p')
+                flag_matrix = 1;
+            else if (argv[i][1] == 't')
+                flag_time = 1;
             else if (argv[i][1] == 'h' || argv[i][1] == '?') {
                 print_help();
                 errors(-6);
                 exit(-6);
-            }
-            else {
+            } else {
                 errors(-3);
                 exit(-3);
             }
-        }
-        else {
-            if (i == 1) in_filename = argv[1];
-            else if (i == 2) out_filename = argv[2];
+        } else {
+            if (i == 1)
+                in_filename = argv[1];
+            else if (i == 2)
+                out_filename = argv[2];
             else {
                 errors(-3);
                 exit(-3);

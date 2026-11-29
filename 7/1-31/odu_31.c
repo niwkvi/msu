@@ -11,7 +11,7 @@ double nystrom_b_[4];
 
 int iter_num = 1;
 
-// Коэффициенты Нюстрема 4 порядка
+// Коэффициенты метода Нюстрема 4-го порядка
 void nystrom_init() {
     nystrom_c[0] = 0.0;
     nystrom_c[1] = 1.0 / 2.0;
@@ -63,9 +63,7 @@ double y_eq(double x, double y1, double y2) {
     return -p(x, y1) * y2 - q(x, y1) * y1 + f(x, y1);
 }
 
-// Метод Нюстрема
-// y(x0) = y0
-// y'(x0) = z0
+// Метод Нюстрема для задачи Коши y(x0) = y0, y'(x0) = z0
 double nystrom(double x0, double x1, double y0, double z0, int n, double *ys) {
     double x = x0;
     double y = y0;
@@ -95,14 +93,14 @@ double nystrom(double x0, double x1, double y0, double z0, int n, double *ys) {
 
 // Подбор параметра n
 int find_n(double x0, double x1, double y0, double z0, int n, double eps) {
-    double *ys_n = (double*)calloc((n + 1), sizeof(double));
+    double *ys_n = (double *)calloc((n + 1), sizeof(double));
     nystrom(x0, x1, y0, z0, n, ys_n);
 
     double error = eps + 1;
 
     while (error > eps) {
         n *= 2;
-        double *ys_2n = (double*)calloc((n + 1), sizeof(double));
+        double *ys_2n = (double *)calloc((n + 1), sizeof(double));
         nystrom(x0, x1, y0, z0, n, ys_2n);
         error = get_error(ys_n, ys_2n, n + 1);
 
@@ -115,21 +113,16 @@ int find_n(double x0, double x1, double y0, double z0, int n, double eps) {
     return n;
 }
 
-// f(z0)
-// Вычисляет Нюстрема для конкретного z0 и best_n
+// f(z0) для метода Ньютона: решение методом Нюстрема при данных z0 и best_n
 double F(double x0, double x1, double y0, double z0, int n, double eps) {
     int best_n = find_n(x0, x1, y0, z0, n, eps);
-    double *ys_temp = (double*)calloc((best_n + 1), sizeof(double));
+    double *ys_temp = (double *)calloc((best_n + 1), sizeof(double));
     double y1_temp = nystrom(x0, x1, y0, z0, best_n, ys_temp);
     free(ys_temp);
     return y1_temp;
 }
 
-// Метод Ньютона
-// y(x0) = y0
-// y(x1) = y1
-// z(x0) = ?
-// Вычисляет z0
+// Метод Ньютона: подбирает z0 = y'(x0), при котором y(x1) = y1
 double newton(double x0, double x1, double y0, double y1, int n, double eps) {
     nystrom_init();
 
@@ -144,7 +137,7 @@ double newton(double x0, double x1, double y0, double y1, int n, double eps) {
         y1_temp = F(x0, x1, y0, z0, n, eps);
         iter_num++;
     }
-    
+
     return z0;
 }
 

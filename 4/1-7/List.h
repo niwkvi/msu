@@ -2,25 +2,25 @@
 
 #include "ListAbstract.h"
 
-class List: public AbstractList {
-private:
+class List : public AbstractList {
+  private:
     struct Element {
-        void* data;
+        void *data;
         size_t dataSize;
-        Element* nextElement;
+        Element *nextElement;
     };
 
-public:
-    Element* firstElement;
+  public:
+    Element *firstElement;
     int num = 0;
 
-    class ListIterator: public Container::Iterator {
-    public:
-        Element* currentElement;
+    class ListIterator : public Container::Iterator {
+      public:
+        Element *currentElement;
 
-        explicit ListIterator(Element* currentElement) : currentElement(currentElement) {}
+        explicit ListIterator(Element *currentElement) : currentElement(currentElement) {}
 
-        void* getElement(size_t &size) override {
+        void *getElement(size_t &size) override {
             if (currentElement == nullptr) {
                 size = 0;
                 return nullptr;
@@ -39,21 +39,19 @@ public:
                 currentElement = currentElement->nextElement;
         }
 
-        bool equals(Iterator* right) override {
-            auto* newRight = dynamic_cast<ListIterator*>(right);
+        bool equals(Iterator *right) override {
+            auto *newRight = dynamic_cast<ListIterator *>(right);
             return currentElement == newRight->currentElement;
         }
     };
 
     explicit List(MemoryManager &mem) : AbstractList(mem), firstElement(nullptr) {}
 
-    ~List() override {
-        List::clear();
-    }
+    ~List() override { List::clear(); }
 
-    int push_front(void* elem, size_t elemSize) override {
-        auto* frontElement = new Element;
-        frontElement->data = static_cast<void*>(new char[elemSize]);
+    int push_front(void *elem, size_t elemSize) override {
+        auto *frontElement = new Element;
+        frontElement->data = static_cast<void *>(new char[elemSize]);
         if (frontElement->data == nullptr) {
             delete frontElement;
             return 1;
@@ -72,15 +70,15 @@ public:
     void pop_front() override {
         if (firstElement == nullptr) return;
 
-        auto* secondElement = firstElement->nextElement;
-        delete[]static_cast<char*>(firstElement->data);
+        auto *secondElement = firstElement->nextElement;
+        delete[] static_cast<char *>(firstElement->data);
         delete firstElement;
 
         firstElement = secondElement;
         num--;
     }
 
-    void* front(size_t &size) override {
+    void *front(size_t &size) override {
         if (firstElement == nullptr) {
             size = 0;
             return nullptr;
@@ -89,9 +87,9 @@ public:
         return firstElement->data;
     }
 
-    int insert(Iterator* iter, void* elem, size_t elemSize) override {
-        auto* newIter = dynamic_cast<ListIterator*>(iter);
-        auto* findIter = dynamic_cast<ListIterator*>(newIterator());
+    int insert(Iterator *iter, void *elem, size_t elemSize) override {
+        auto *newIter = dynamic_cast<ListIterator *>(iter);
+        auto *findIter = dynamic_cast<ListIterator *>(newIterator());
 
         if (newIter->equals(findIter)) return push_front(elem, elemSize);
 
@@ -99,8 +97,8 @@ public:
             if (findIter->hasNext()) findIter->goToNext();
         }
 
-        auto* newElement = new Element();
-        newElement->data = static_cast<void*>(new char[elemSize]);
+        auto *newElement = new Element();
+        newElement->data = static_cast<void *>(new char[elemSize]);
         if (newElement->data == nullptr) {
             delete newElement;
             return 1;
@@ -118,28 +116,29 @@ public:
         return 0;
     }
 
-    int size() override {
-        return num;
-    }
+    int size() override { return num; }
 
-    size_t max_bytes() override {
-        return _memory.maxBytes();
-    }
+    size_t max_bytes() override { return _memory.maxBytes(); }
 
-    Iterator* find(void* elem, size_t size) override {
-        auto* iter = dynamic_cast<ListIterator*>(newIterator());
+    Iterator *find(void *elem, size_t size) override {
+        auto *iter = dynamic_cast<ListIterator *>(newIterator());
         if (iter == nullptr) return nullptr;
 
         while (iter->currentElement != nullptr) {
             if (size != iter->currentElement->dataSize) {
-                if (iter->hasNext()) iter->goToNext();
-                else return nullptr;
+                if (iter->hasNext())
+                    iter->goToNext();
+                else
+                    return nullptr;
                 continue;
             }
 
-            if (memcmp(elem, iter->currentElement->data, size) == 0) break;
-            else if (iter->hasNext()) iter->goToNext();
-            else return nullptr;
+            if (memcmp(elem, iter->currentElement->data, size) == 0)
+                break;
+            else if (iter->hasNext())
+                iter->goToNext();
+            else
+                return nullptr;
         }
 
         if (iter->currentElement == nullptr) {
@@ -150,15 +149,13 @@ public:
         return iter;
     }
 
-    Iterator* newIterator() override {
-        return new ListIterator(firstElement);
-    }
+    Iterator *newIterator() override { return new ListIterator(firstElement); }
 
-    void remove(Iterator* iter) override {
-        auto* newIter = dynamic_cast<ListIterator*>(iter);
+    void remove(Iterator *iter) override {
+        auto *newIter = dynamic_cast<ListIterator *>(iter);
         if (newIter->currentElement == nullptr) return;
 
-        auto* findIter = dynamic_cast<ListIterator*>(newIterator());
+        auto *findIter = dynamic_cast<ListIterator *>(newIterator());
 
         if (newIter->equals(findIter)) {
             pop_front();
@@ -171,7 +168,7 @@ public:
         }
 
         findIter->currentElement->nextElement = newIter->currentElement->nextElement;
-        delete[]static_cast<char*>(newIter->currentElement->data);
+        delete[] static_cast<char *>(newIter->currentElement->data);
         delete newIter->currentElement;
 
         newIter->currentElement = findIter->currentElement->nextElement;
@@ -181,11 +178,11 @@ public:
     }
 
     void clear() override {
-        auto* element = firstElement;
+        auto *element = firstElement;
 
         while (element != nullptr) {
-            delete[]static_cast<char*>(element->data);
-            auto* nextElement = element->nextElement;
+            delete[] static_cast<char *>(element->data);
+            auto *nextElement = element->nextElement;
             delete element;
             element = nextElement;
         }

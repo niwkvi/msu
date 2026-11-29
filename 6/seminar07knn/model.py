@@ -1,7 +1,7 @@
 import numpy as np
 
 
-class KDNode(object):
+class KDNode:
     def __init__(self, data_indices, data_center, split, left, right):
         self.data_indices = data_indices
         self.data_center = data_center
@@ -10,7 +10,7 @@ class KDNode(object):
         self.right = right
 
 
-class KDTree(object):
+class KDTree:
     def __init__(self, x, y, leaf_size, p):
         self.x = np.array(x)
         self.y = np.array(y)
@@ -45,7 +45,7 @@ class KDTree(object):
 
         distances = [self.distance(x_i, self.x[index]) for index in indices]
 
-        dists, labels = zip(*sorted(zip(distances, indices)))
+        dists, labels = zip(*sorted(zip(distances, indices, strict=True)), strict=True)
         dists = dists[:n_neighbors]
         labels = labels[:n_neighbors]
 
@@ -56,16 +56,10 @@ class KDTree(object):
         while tree:
             if x_i[tree.split] < tree.data_center:
                 path.append(tree.data_indices)
-                if tree.left is not None and len(tree.left.data_indices) >= n_neighbors:
-                    tree = tree.left
-                else:
-                    tree = None
+                tree = tree.left if tree.left is not None and len(tree.left.data_indices) >= n_neighbors else None
             else:
                 path.append(tree.data_indices)
-                if tree.right is not None and len(tree.right.data_indices) >= n_neighbors:
-                    tree = tree.right
-                else:
-                    tree = None
+                tree = tree.right if tree.right is not None and len(tree.right.data_indices) >= n_neighbors else None
         return path
 
     def distance(self, x, y):
@@ -75,8 +69,8 @@ class KDTree(object):
             return np.linalg.norm(x - y, ord=2)
 
 
-class KnnKdtreeRegressor(object):
-    def __init__(self, n_neighbors=1, weights='uniform', leaf_size=30, p=1):
+class KnnKdtreeRegressor:
+    def __init__(self, n_neighbors=1, weights="uniform", leaf_size=30, p=1):
         self._n_neighbors = n_neighbors
         self._weights = weights
         self._leaf_size = leaf_size
@@ -84,75 +78,74 @@ class KnnKdtreeRegressor(object):
         self._kdtree = None
 
     def fit(self, x, y):
-        self.check('fit', x, y)
+        self.check("fit", x, y)
         self._kdtree = KDTree(x, y, self._leaf_size, self._p)
         return self
 
     def predict(self, x):
-        self.check('predict', x)
+        self.check("predict", x)
         dists, labels = self.kneighbors(x, self._n_neighbors)
         labels = self.voting(dists, labels)
         return labels
 
     def kneighbors(self, x, n_neighbors):
         results = [self._kdtree.search(x_i, n_neighbors) for x_i in x]
-        self.check('results', x, results)
+        self.check("results", x, results)
         dists = np.array([result[0] for result in results])
         labels = np.array([result[1] for result in results])
         return dists, labels
 
     def score(self, y_gt, y_pred):
         if len(y_gt) != len(y_pred):
-            raise Exception('The number of predicted labels is not the same as the number of given predictions')
+            raise Exception("The number of predicted labels is not the same as the number of given predictions")
         return np.mean((y_gt - y_pred) ** 2)
 
     def voting(self, dists, labels):
         results = [0] * len(labels)
 
         for i in range(len(results)):
-            if self._weights == 'uniform':
+            if self._weights == "uniform":
                 weights = np.ones(len(dists[i]))
-            elif self._weights == 'distance':
+            elif self._weights == "distance":
                 weights = np.power(dists[i], -1)
                 if np.inf in weights:
                     weights = np.isinf(weights)
             elif callable(self._weights):
                 weights = self._weights(dists[i])
             else:
-                raise Exception('weights is expected to be -uniform-, -distance-, or callable')
+                raise Exception("weights is expected to be -uniform-, -distance-, or callable")
             results[i] = self._kdtree.y[labels[i]].dot(weights) / np.sum(weights)
 
         return results
 
     def check(self, key, x, y=None):
-        if key == 'fit':
+        if key == "fit":
             if x is None:
-                raise Exception('x is required not to be NaN')
+                raise Exception("x is required not to be NaN")
             elif y is None:
-                raise Exception('y is required not to be Nan')
+                raise Exception("y is required not to be Nan")
             elif len(x) != len(y):
-                raise Exception('x and y dimensions are not compatible')
+                raise Exception("x and y dimensions are not compatible")
             elif np.isnan(x).any() or np.isinf(x).any():
-                raise Exception('x contains NaN or infinity')
+                raise Exception("x contains NaN or infinity")
             elif np.isnan(y).any() or np.isinf(y).any():
-                raise Exception('y contains NaN or infinity')
+                raise Exception("y contains NaN or infinity")
             elif self._leaf_size is None or type(self._leaf_size) is not int:
-                raise Exception('leaf_size is not a number')
+                raise Exception("leaf_size is not a number")
             elif self._leaf_size <= 0:
-                raise Exception('leaf_size is expected to be > 0')
-        elif key == 'predict':
+                raise Exception("leaf_size is expected to be > 0")
+        elif key == "predict":
             if x is None:
-                raise Exception('x is required not to be NaN')
+                raise Exception("x is required not to be NaN")
             elif np.isnan(x).any() or np.isinf(x).any():
-                raise Exception('x contains NaN or infinity')
+                raise Exception("x contains NaN or infinity")
             elif self._kdtree is None:
-                raise Exception('Not fitted')
+                raise Exception("Not fitted")
             elif x.shape[1] != self._kdtree.x.shape[1]:
-                raise Exception('Not enough features')
+                raise Exception("Not enough features")
             elif self._n_neighbors is None or type(self._n_neighbors) is not int:
-                raise Exception('n_neighbors is expected to be > 0')
+                raise Exception("n_neighbors is expected to be > 0")
             elif self._p != 1 and self._p != 2:
-                raise Exception('p is expected to be 1 or 2')
-        elif key == 'results':
-            if len(x) != len(y):
-                raise Exception('Not enough neighbors found')
+                raise Exception("p is expected to be 1 or 2")
+        elif key == "results" and len(x) != len(y):
+            raise Exception("Not enough neighbors found")

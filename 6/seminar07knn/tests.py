@@ -1,60 +1,58 @@
 import model
-
 import numpy as np
-
 from sklearn.datasets import fetch_california_housing, make_regression
-from sklearn.model_selection import train_test_split
-from sklearn.preprocessing import StandardScaler
-from sklearn.neighbors import KNeighborsRegressor
 from sklearn.metrics import mean_squared_error
+from sklearn.model_selection import train_test_split
+from sklearn.neighbors import KNeighborsRegressor
+from sklearn.preprocessing import StandardScaler
 
 
-def tests(test_num=1, n_neighbors=10, weights='uniform', leaf_size=30, p=1):
+def tests(test_num=1, n_neighbors=10, weights="uniform", leaf_size=30, p=1):
     if test_num <= 0:
-        raise Exception('Not enough tests')
+        raise Exception("Not enough tests")
 
-    print('Number of tests:', test_num)
+    print("Number of tests:", test_num)
     print()
 
-    print('errors_test is in progress')
+    print("errors_test is in progress")
     is_good = errors_test(n_neighbors, weights, leaf_size, p)
     if is_good:
-        print('errors_test passed successfully')
+        print("errors_test passed successfully")
         print()
     else:
-        print('errors_test failed')
+        print("errors_test failed")
         print()
 
-    print('random_dataset_test is in progress')
+    print("random_dataset_test is in progress")
     my_score, sk_score = random_dataset_tests(test_num, n_neighbors, weights, leaf_size, p)
     if my_score is None or sk_score is None or len(my_score) != len(sk_score):
-        print('random_dataset_tests failed')
+        print("random_dataset_tests failed")
         print()
     else:
-        print('random_dataset_tests passed successfully')
+        print("random_dataset_tests passed successfully")
         print_results(my_score, sk_score)
         print()
 
-    print('california_dataset_test is in progress')
+    print("california_dataset_test is in progress")
     my_score, sk_score = california_dataset_test(n_neighbors, weights, leaf_size, p)
     if my_score is None or sk_score is None:
-        print('california_dataset_test failed')
+        print("california_dataset_test failed")
         print()
     else:
-        print('california_dataset_test passed successfully')
+        print("california_dataset_test passed successfully")
         print_results(my_score, sk_score)
         print()
 
-    print('Testing is over')
+    print("Testing is over")
 
 
 def print_results(my_score, sk_score):
-    print('my_score' + '\t\t' + 'sk_score')
+    print("my_score" + "\t\t" + "sk_score")
 
     if not isinstance(my_score, np.ndarray):
-        print(str(my_score) + '\t' + str(sk_score))
+        print(str(my_score) + "\t" + str(sk_score))
     else:
-        print('\n'.join('{}\t{}'.format(i, j) for i, j in zip(my_score, sk_score)))
+        print("\n".join(f"{i}\t{j}" for i, j in zip(my_score, sk_score, strict=True)))
 
 
 def generate_params():
@@ -73,15 +71,10 @@ def generate_test():
 def errors_test(n_neighbors, weights, leaf_size, p):
     is_good = True
 
-    my_model = model.KnnKdtreeRegressor(
-        n_neighbors=n_neighbors,
-        weights=weights,
-        leaf_size=leaf_size,
-        p=1
-    )
+    my_model = model.KnnKdtreeRegressor(n_neighbors=n_neighbors, weights=weights, leaf_size=leaf_size, p=1)
 
     x, y = generate_test()
-    x_train, x_test, y_train, y_test = train_test_split(x, y, train_size=0.8)
+    x_train, _x_test, y_train, _y_test = train_test_split(x, y, train_size=0.8)
 
     try:
         my_model.fit(x_train, y_train)
@@ -100,18 +93,9 @@ def random_dataset_tests(test_num, n_neighbors, weights, leaf_size, p):
         x, y = generate_test()
         x_train, x_test, y_train, y_test = train_test_split(x, y, train_size=0.8)
 
-        my_model = model.KnnKdtreeRegressor(
-            n_neighbors=n_neighbors,
-            weights=weights,
-            leaf_size=leaf_size,
-            p=1
-        )
+        my_model = model.KnnKdtreeRegressor(n_neighbors=n_neighbors, weights=weights, leaf_size=leaf_size, p=1)
         sk_model = KNeighborsRegressor(
-            n_neighbors=n_neighbors,
-            weights=weights,
-            leaf_size=leaf_size,
-            p=1,
-            algorithm='kd_tree'
+            n_neighbors=n_neighbors, weights=weights, leaf_size=leaf_size, p=1, algorithm="kd_tree"
         )
 
         my_model.fit(x_train, y_train)
@@ -139,18 +123,9 @@ def california_dataset_test(n_neighbors, weights, leaf_size, p):
 
     x_train, x_test, y_train, y_test = train_test_split(x, y, train_size=0.8)
 
-    my_model = model.KnnKdtreeRegressor(
-        n_neighbors=n_neighbors,
-        weights=weights,
-        leaf_size=leaf_size,
-        p=1
-    )
+    my_model = model.KnnKdtreeRegressor(n_neighbors=n_neighbors, weights=weights, leaf_size=leaf_size, p=1)
     sk_model = KNeighborsRegressor(
-        n_neighbors=n_neighbors,
-        weights=weights,
-        leaf_size=leaf_size,
-        p=1,
-        algorithm='kd_tree'
+        n_neighbors=n_neighbors, weights=weights, leaf_size=leaf_size, p=1, algorithm="kd_tree"
     )
 
     my_model.fit(x_train, y_train)

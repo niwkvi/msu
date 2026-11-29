@@ -1,6 +1,6 @@
 #include "Dijkstra.h"
 
-Dijkstra::Dijkstra(Graph &graph) : path(graph.graphSize), distMin(graph.graphSize), isVertexVisited(graph.graphSize) {
+Dijkstra::Dijkstra(Graph &graph) : distMin(graph.graphSize), path(graph.graphSize), isVertexVisited(graph.graphSize) {
     graphSize = graph.graphSize;
     startingVertex = graph.startingVertex;
 
@@ -37,7 +37,7 @@ void Dijkstra::solve(Graph &graph) {
         for (int j = 0; j < graphSize; j++) {
             if (!isVertexVisited[j] && graph.adjMatrix[minVertex][j] && graph.adjMatrix[minVertex][j] != INF &&
                 distMin[minVertex] + graph.adjMatrix[minVertex][j] < distMin[j]) {
-                
+
                 distMin[j] = distMin[minVertex] + graph.adjMatrix[minVertex][j];
                 path[j] = minVertex;
                 count++;
@@ -52,8 +52,10 @@ void Dijkstra::print() {
 
     for (int i = 0; i < graphSize; i++) {
         if (i == startingVertex) continue;
-        if (distMin[i] == INF) f << -1 << " ";
-        else f << distMin[i] << " ";
+        if (distMin[i] == INF)
+            f << -1 << " ";
+        else
+            f << distMin[i] << " ";
     }
     f << endl;
 

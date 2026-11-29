@@ -1,6 +1,7 @@
 #include "DijkstraOpt.h"
 
-DijkstraOpt::DijkstraOpt(Graph &graph) : path(graph.graphSize), distMin(graph.graphSize), isVertexVisited(graph.graphSize) {
+DijkstraOpt::DijkstraOpt(Graph &graph)
+    : distMin(graph.graphSize), path(graph.graphSize), isVertexVisited(graph.graphSize) {
     graphSize = graph.graphSize;
     startingVertex = graph.startingVertex;
 
@@ -49,8 +50,10 @@ void DijkstraOpt::print() {
 
     for (int i = 0; i < graphSize; i++) {
         if (i == startingVertex) continue;
-        if (distMin[i] == INF) f << -1 << " ";
-        else f << distMin[i] << " ";
+        if (distMin[i] == INF)
+            f << -1 << " ";
+        else
+            f << distMin[i] << " ";
     }
     f << endl;
 

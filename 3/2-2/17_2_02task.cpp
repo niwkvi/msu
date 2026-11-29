@@ -5,24 +5,24 @@
 struct Stack {
     int size = 0;
     int pos = 0;
-    Stack* prev_block = NULL;
-    Stack* next_block = NULL;
+    Stack *prev_block = NULL;
+    Stack *next_block = NULL;
 };
 
 bool is_mm_created = false;
 int memory = 0;
 int cur_free_memory = 0;
 int blocks_num = 0;
-Stack* cur = NULL;
-Stack* first = NULL;
+Stack *cur = NULL;
+Stack *first = NULL;
 
-int create(int size, int num_pages) {
+int create(int size, int /* num_pages нужен только страничным менеджерам */) {
     if (is_mm_created) return 0;
-    
+
     memory = size;
     cur_free_memory = size;
 
-    first = (Stack*)malloc(sizeof(Stack));
+    first = (Stack *)malloc(sizeof(Stack));
     if (first == NULL) return 0;
 
     first->size = 0;
@@ -64,26 +64,26 @@ mem_handle_t alloc(int block_size) {
     int address = memory - cur_free_memory;
     cur_free_memory -= block_size;
 
-    cur->next_block = (Stack*)malloc(sizeof(Stack));
+    cur->next_block = (Stack *)malloc(sizeof(Stack));
     if (cur->next_block == NULL) return mem_handle_t(0, 0);
-    
+
     cur->next_block->size = block_size;
     cur->next_block->pos = cur->pos + cur->size;
     cur->next_block->prev_block = cur;
     cur->next_block->next_block = NULL;
 
     cur = cur->next_block;
-    
+
     blocks_num++;
 
     return mem_handle_t(address, block_size);
 }
 
-int free(mem_handle_t h) {
+int free(mem_handle_t /* h не нужен: стек освобождает последний блок */) {
     if (!is_mm_created || cur->size == 0) return 0;
 
     cur_free_memory += cur->size;
-    
+
     cur = cur->prev_block;
 
     free(cur->next_block);
@@ -105,7 +105,7 @@ int get_free_space() {
 }
 
 void print_blocks() {
-    Stack* temp = first;
+    Stack *temp = first;
     for (int i = 0; i < blocks_num; i++) {
         printf("%d ", temp->next_block->pos);
         printf("%d\n", temp->next_block->size);
@@ -113,7 +113,7 @@ void print_blocks() {
     }
 }
 
-void setup_memory_manager(memory_manager_t* mm) {
+void setup_memory_manager(memory_manager_t *mm) {
     mm->create = create;
     mm->destroy = destroy;
     mm->alloc = alloc;

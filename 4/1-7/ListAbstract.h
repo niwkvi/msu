@@ -2,27 +2,22 @@
 
 #include "GroupList.h"
 
-// Абстрактный класс: однонаправленный список
-class AbstractList: public GroupList {
-public:
-    // конструктор
-    explicit AbstractList(MemoryManager &mem): GroupList(mem) {}
+// Абстрактный однонаправленный список
+class AbstractList : public GroupList {
+  public:
+    explicit AbstractList(MemoryManager &mem) : GroupList(mem) {}
 
-    // деструктор
     virtual ~AbstractList() = default;
 
-    // Добавление элемента в начало контейнера.
-    // В случае успешного добавления функция возвращает значение 0, в случае неудачи 1.
+    // Добавляет элемент в начало, 0 при успехе, 1 при ошибке
     virtual int push_front(void *elem, size_t elemSize) = 0;
 
-    // Удаление элемента из начала контейнера.
+    // Удаляет первый элемент
     virtual void pop_front() = 0;
 
-    // Функция явно возвращает указатель на элемент, находящийся в начале контейнера.
-    // и не явно возвращает размер данных
-    virtual void* front(size_t &size) = 0;
+    // Указатель на первый элемент, его размер кладется в size
+    virtual void *front(size_t &size) = 0;
 
-    // Добавление элемента в позицию, на которую указывает итератор iter.
-    // В случае успешного добавления функция возвращает значение 0, в случае неудачи 1.
+    // Добавляет элемент в позицию iter, 0 при успехе, 1 при ошибке
     virtual int insert(Iterator *iter, void *elem, size_t elemSize) = 0;
 };

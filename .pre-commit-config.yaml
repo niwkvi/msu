@@ -1,0 +1,37 @@
+# Все проверки: uvx pre-commit run --all-files
+# Файлы данных (входы, выходы, таблицы) не трогаем, программы читают и пишут их побайтно
+exclude: \.(txt|csv|json)$
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: https://github.com/pre-commit/mirrors-clang-format
+    rev: v23.1.5
+    hooks:
+      - id: clang-format
+        types_or: [c, c++]
+
+  - repo: local
+    hooks:
+      - id: clang-tidy
+        name: clang-tidy
+        language: python
+        additional_dependencies: [clang-tidy==23.1.4]
+        entry: python tools/clang_tidy.py
+        files: \.(c|cpp)$

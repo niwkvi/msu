@@ -3,7 +3,7 @@
 #include "Graph.h"
 
 class DijkstraOpt {
-public:
+  public:
     int count;
     int graphSize;
     int startingVertex;

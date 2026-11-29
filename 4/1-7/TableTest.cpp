@@ -12,23 +12,22 @@ void TableTest::insertByKeyTest(Table &table, int num) {
 
     auto now = system_clock::now();
 
-    for (int i = 0; i < num; i+=2) {
+    for (int i = 0; i < num; i += 2) {
         table.insertByKey(&i, sizeof(int), &i, sizeof(int));
     }
 
     for (int i = 0; i < num; i++) {
-        Container::Iterator* temp = table.findByKey(&i, sizeof(int));
+        Container::Iterator *temp = table.findByKey(&i, sizeof(int));
 
         if (i % 2 == 0 && temp == nullptr) {
             cout << "The element has been inserted but has not been found\n";
             exit(1);
-        }
-        else if (i % 2 != 0 && temp != nullptr) {
+        } else if (i % 2 != 0 && temp != nullptr) {
             cout << "The element has not been inserted but has been found\n";
             exit(1);
         }
 
-        if (temp != nullptr && *(int*)temp->getElement(elemSize) != i) {
+        if (temp != nullptr && *(int *)temp->getElement(elemSize) != i) {
             cout << "The element that has been found does not equal the element that has been inserted\n";
             exit(1);
         }
@@ -40,19 +39,19 @@ void TableTest::insertByKeyTest(Table &table, int num) {
 
     char elem[] = "checkData";
 
-    for (int i = 1; i < num; i+=2) {
+    for (int i = 1; i < num; i += 2) {
         table.insertByKey(&i, sizeof(int), &elem, sizeof(elem));
     }
 
     for (int i = 0; i < num; i++) {
-        Container::Iterator* temp = table.findByKey(&i, sizeof(int));
+        Container::Iterator *temp = table.findByKey(&i, sizeof(int));
 
         if (temp == nullptr) {
             cout << "The element has been inserted but has not been found\n";
             exit(1);
         }
 
-        if ((i % 2 == 0 && *(int*)temp->getElement(elemSize) != i) ||
+        if ((i % 2 == 0 && *(int *)temp->getElement(elemSize) != i) ||
             (i % 2 == 1 && (memcmp(temp->getElement(elemSize), elem, sizeof(elemSize))) != 0)) {
             cout << "The element that has been found does not equal the element that has been inserted\n";
             exit(1);
@@ -75,14 +74,14 @@ void TableTest::findByKeyTest(Table &table, int num) {
 
     auto now = system_clock::now();
 
-    for (int i = 0; i < num; i+=2) {
+    for (int i = 0; i < num; i += 2) {
         table.insertByKey(&i, sizeof(int), &i, sizeof(int));
     }
 
     cout << "Size: " << table.size() << endl;
 
-    for (int i = 1; i < num; i+=2) {
-        Container::Iterator* temp = table.findByKey(&i, sizeof(int));
+    for (int i = 1; i < num; i += 2) {
+        Container::Iterator *temp = table.findByKey(&i, sizeof(int));
 
         if (temp != nullptr) {
             cout << "The element has not been inserted but has been found\n";
@@ -110,20 +109,19 @@ void TableTest::removeByKeyTest(Table &table, int num) {
 
     cout << "Size: " << table.size() << endl;
 
-    for (int i = 0; i < num; i+=2) {
+    for (int i = 0; i < num; i += 2) {
         table.removeByKey(&i, sizeof(int));
     }
 
     cout << "Size: " << table.size() << endl;
 
     for (int i = 0; i < num; i++) {
-        Container::Iterator* temp = table.findByKey(&i, sizeof(int));
+        Container::Iterator *temp = table.findByKey(&i, sizeof(int));
 
         if (i % 2 == 0 && temp != nullptr) {
             cout << "The element has been removed but has been found\n";
             exit(1);
-        }
-        else if (i % 2 != 0 && temp == nullptr) {
+        } else if (i % 2 != 0 && temp == nullptr) {
             cout << "The element has been inserted but has not been found\n";
             exit(1);
         }
@@ -138,7 +136,7 @@ void TableTest::removeByKeyTest(Table &table, int num) {
     cout << "Size: " << table.size() << endl;
 
     for (int i = 0; i < num; i++) {
-        Container::Iterator* temp = table.findByKey(&i, sizeof(int));
+        Container::Iterator *temp = table.findByKey(&i, sizeof(int));
 
         if (temp != nullptr) {
             cout << "The element has been removed but has been found\n";
@@ -166,7 +164,7 @@ void TableTest::removeTest(Table &table, int num) {
 
     cout << "Size: " << table.size() << endl;
 
-    Container::Iterator* temp = table.newIterator();
+    Container::Iterator *temp = table.newIterator();
 
     while (temp->getElement(elemSize) != nullptr) {
         table.remove(temp);
@@ -185,11 +183,14 @@ void TableTest::removeTest(Table &table, int num) {
     while (true) {
         if (temp->getElement(elemSize) == nullptr) break;
 
-        int elem = *(int*)temp->getElement(elemSize);
+        int elem = *(int *)temp->getElement(elemSize);
 
-        if (elem % 2 == 0 && temp->hasNext()) temp->goToNext();
-        else if (elem % 2 == 1) table.remove(temp);
-        else break;
+        if (elem % 2 == 0 && temp->hasNext())
+            temp->goToNext();
+        else if (elem % 2 == 1)
+            table.remove(temp);
+        else
+            break;
     }
 
     for (int i = 0; i < num; i++) {
@@ -198,8 +199,7 @@ void TableTest::removeTest(Table &table, int num) {
         if (i % 2 == 1 && temp != nullptr) {
             cout << "The element has been removed but has been found\n";
             exit(1);
-        }
-        else if (i % 2 == 0 && temp == nullptr) {
+        } else if (i % 2 == 0 && temp == nullptr) {
             cout << "The element has been inserted but has not been found\n";
             exit(1);
         }
@@ -229,7 +229,7 @@ void TableTest::clearTest(Table &table, int num) {
 
     auto now = system_clock::now();
 
-    for (int i = 0; i < num; i+=2) {
+    for (int i = 0; i < num; i += 2) {
         table.insertByKey(&i, sizeof(int), &i, sizeof(int));
     }
 
@@ -240,7 +240,7 @@ void TableTest::clearTest(Table &table, int num) {
     cout << "Size: " << table.size() << endl;
 
     for (int i = 0; i < num; i++) {
-        Container::Iterator* temp = table.findByKey(&i, sizeof(int));
+        Container::Iterator *temp = table.findByKey(&i, sizeof(int));
 
         if (temp != nullptr) {
             cout << "The element has been removed but has been found\n";
@@ -268,8 +268,8 @@ void TableTest::iteratorTest(Table &table, int num) {
 
     cout << "Size: " << table.size() << endl;
 
-    Container::Iterator* temp = table.newIterator();
-    Container::Iterator* tempEnd = table.newIterator();
+    Container::Iterator *temp = table.newIterator();
+    Container::Iterator *tempEnd = table.newIterator();
 
     while (tempEnd->hasNext()) {
         tempEnd->goToNext();
@@ -305,18 +305,18 @@ void TableTest::sizeTest(Table &table, int num) {
 
     auto now = system_clock::now();
 
-    for (int i = 0; i < num; i+=2) {
+    for (int i = 0; i < num; i += 2) {
         table.insertByKey(&i, sizeof(int), &i, sizeof(int));
     }
 
     cout << "Size: " << table.size() << endl;
 
-    for (long long int i = 1; i < num; i+=2) {
+    for (long long int i = 1; i < num; i += 2) {
         table.insertByKey(&i, sizeof(long long int), &i, sizeof(long long int));
     }
 
-    for (int i = 0; i < num; i+=2) {
-        Container::Iterator* temp = table.findByKey(&i, sizeof(int));
+    for (int i = 0; i < num; i += 2) {
+        Container::Iterator *temp = table.findByKey(&i, sizeof(int));
 
         if (temp == nullptr) {
             cout << "Error1\n";
@@ -329,8 +329,8 @@ void TableTest::sizeTest(Table &table, int num) {
         }
     }
 
-    for (long long int i = 1; i < num; i+=2) {
-        Container::Iterator* temp = table.findByKey(&i, sizeof(long long int));
+    for (long long int i = 1; i < num; i += 2) {
+        Container::Iterator *temp = table.findByKey(&i, sizeof(long long int));
 
         if (temp == nullptr) {
             cout << "Error1\n";
@@ -372,7 +372,7 @@ void TableTest::timeTest(Table &table, int num) {
     now = system_clock::now();
 
     for (int i = 0; i < num; i++) {
-        Container::Iterator* temp = table.findByKey(&i, sizeof(int));
+        Container::Iterator *temp = table.findByKey(&i, sizeof(int));
 
         if (temp == nullptr) {
             cout << "The element has been inserted but has not been found\n";
@@ -387,7 +387,7 @@ void TableTest::timeTest(Table &table, int num) {
 
     now = system_clock::now();
 
-    for (int i = 1; i < num; i+=2) {
+    for (int i = 1; i < num; i += 2) {
         table.removeByKey(&i, sizeof(int));
     }
 
@@ -397,17 +397,16 @@ void TableTest::timeTest(Table &table, int num) {
     now = system_clock::now();
 
     for (int i = 0; i < num; i++) {
-        Container::Iterator* temp = table.findByKey(&i, sizeof(int));
+        Container::Iterator *temp = table.findByKey(&i, sizeof(int));
 
         if (i % 2 == 0 && temp == nullptr) {
             cout << "The element has been inserted but has not been found\n";
             exit(1);
-        }
-        else if (i % 2 != 0 && temp != nullptr) {
+        } else if (i % 2 != 0 && temp != nullptr) {
             cout << "The element has been removed but has been found\n";
             exit(1);
         }
-        
+
         delete temp;
     }
 

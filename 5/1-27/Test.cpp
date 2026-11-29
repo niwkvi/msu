@@ -20,9 +20,8 @@ void Test::testDijkstra(Graph &graph, bool checkFW, bool checkAns, bool print, b
         f1.open("table1.csv", ios_base::app);
 
         auto ratio = t3NANO / dijkstra.count;
-        f1 << dijkstra.count << "," << t3NANO << "," << ratio << ","
-           << graph.graphSize << "," << graph.graphDensity << ","
-           << graph.edges << endl;
+        f1 << dijkstra.count << "," << t3NANO << "," << ratio << "," << graph.graphSize << "," << graph.graphDensity
+           << "," << graph.edges << endl;
 
         f1.close();
     }
@@ -32,9 +31,8 @@ void Test::testDijkstra(Graph &graph, bool checkFW, bool checkAns, bool print, b
         f1.open("table11.csv", ios_base::app);
 
         auto ratio = t3NANO / dijkstra.count;
-        f1 << dijkstra.count << "," << t3NANO << "," << ratio << ","
-           << graph.graphSize << "," << graph.graphDensity << ","
-           << graph.edges << endl;
+        f1 << dijkstra.count << "," << t3NANO << "," << ratio << "," << graph.graphSize << "," << graph.graphDensity
+           << "," << graph.edges << endl;
 
         f1.close();
     }
@@ -47,15 +45,19 @@ void Test::testDijkstra(Graph &graph, bool checkFW, bool checkAns, bool print, b
         fw.solve();
         fw.print();
 
-        if (dijkstra.distMin == fw.distMin) cout << "Correct!" << endl;
-        else cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!! Error! Incorrect! !!!!!!!!!!!!!!!!!!!!!!!!!!!" << endl;
+        if (dijkstra.distMin == fw.distMin)
+            cout << "Correct!" << endl;
+        else
+            cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!! Error! Incorrect! !!!!!!!!!!!!!!!!!!!!!!!!!!!" << endl;
     }
 
     if (checkAns) {
         cout << "Answer is being checked..." << endl;
 
-        if (dijkstra.distMin == graph.answer && dijkstra.path == graph.path) cout << "Correct!" << endl;
-        else cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!! Error! Incorrect! !!!!!!!!!!!!!!!!!!!!!!!!!!!" << endl;
+        if (dijkstra.distMin == graph.answer && dijkstra.path == graph.path)
+            cout << "Correct!" << endl;
+        else
+            cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!! Error! Incorrect! !!!!!!!!!!!!!!!!!!!!!!!!!!!" << endl;
     }
 
     cout << endl;
@@ -79,9 +81,8 @@ void Test::testDijkstraOpt(Graph &graph, bool checkFW, bool checkAns, bool print
         f2.open("table2.csv", ios_base::app);
 
         auto ratio = t3NANO / dijkstraOpt.count;
-        f2 << dijkstraOpt.count << "," << t3NANO << "," << ratio << ","
-           << graph.graphSize << "," << graph.graphDensity << ","
-           << graph.edges << endl;
+        f2 << dijkstraOpt.count << "," << t3NANO << "," << ratio << "," << graph.graphSize << "," << graph.graphDensity
+           << "," << graph.edges << endl;
 
         f2.close();
     }
@@ -91,9 +92,8 @@ void Test::testDijkstraOpt(Graph &graph, bool checkFW, bool checkAns, bool print
         f2.open("table22.csv", ios_base::app);
 
         auto ratio = t3NANO / dijkstraOpt.count;
-        f2 << dijkstraOpt.count << "," << t3NANO << "," << ratio << ","
-           << graph.graphSize << "," << graph.graphDensity << ","
-           << graph.edges << endl;
+        f2 << dijkstraOpt.count << "," << t3NANO << "," << ratio << "," << graph.graphSize << "," << graph.graphDensity
+           << "," << graph.edges << endl;
 
         f2.close();
     }
@@ -106,14 +106,18 @@ void Test::testDijkstraOpt(Graph &graph, bool checkFW, bool checkAns, bool print
         fw.solve();
         fw.print();
 
-        if (dijkstraOpt.distMin == fw.distMin) cout << "Correct!" << endl;
-        else cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!! Error! Incorrect! !!!!!!!!!!!!!!!!!!!!!!!!!!!" << endl;
+        if (dijkstraOpt.distMin == fw.distMin)
+            cout << "Correct!" << endl;
+        else
+            cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!! Error! Incorrect! !!!!!!!!!!!!!!!!!!!!!!!!!!!" << endl;
     }
 
     if (checkAns) {
         cout << "Answer is being checked..." << endl;
 
-        if (dijkstraOpt.distMin == graph.answer && dijkstraOpt.path == graph.path) cout << "Correct!" << endl;
-        else cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!! Error! Incorrect! !!!!!!!!!!!!!!!!!!!!!!!!!!!" << endl;
+        if (dijkstraOpt.distMin == graph.answer && dijkstraOpt.path == graph.path)
+            cout << "Correct!" << endl;
+        else
+            cout << "!!!!!!!!!!!!!!!!!!!!!!!!!!! Error! Incorrect! !!!!!!!!!!!!!!!!!!!!!!!!!!!" << endl;
     }
 }

@@ -38,8 +38,8 @@ int lss_17_04(int n, double *A, double *B, double *X, double *tmp) {
         if (main_elem_abs < EPS) {
             if (fabs(B[i]) >= EPS) return 1;
             tmp[i] = -1;
-			continue;
-		}
+            continue;
+        }
 
         if (flag_debug) {
             clock_t time_now = clock();

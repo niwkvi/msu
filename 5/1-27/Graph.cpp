@@ -2,10 +2,9 @@
 
 #include <random>
 
-Graph::Graph(int size) : graphSize(size), startingVertex(0), adjMatrix(size, vector<int>(size)), 
-                         answer(size), path(size), graphDensity(0), edges(0) {
-    mt.seed(time(nullptr));
-}
+Graph::Graph(int size)
+    : graphSize(size), startingVertex(0), graphDensity(0), edges(0), adjMatrix(size, vector<int>(size)), answer(size),
+      path(size), mt(random_device{}()) {}
 
 Graph::~Graph() {
     clear();
@@ -18,9 +17,12 @@ void Graph::generate(int size, double density) {
 
     for (int i = 0; i < size; i++) {
         for (int j = 0; j < size; j++) {
-            if (i == j) adjMatrix[i][j] = 0;
-            else if (i > j) adjMatrix[i][j] = adjMatrix[j][i];
-            else if (mt() > median) adjMatrix[i][j] = INF;
+            if (i == j)
+                adjMatrix[i][j] = 0;
+            else if (i > j)
+                adjMatrix[i][j] = adjMatrix[j][i];
+            else if (mt() > median)
+                adjMatrix[i][j] = INF;
             else {
                 adjMatrix[i][j] = static_cast<int>(mt() % size + 1);
                 edges++;
@@ -82,7 +84,8 @@ void Graph::generateAnswer(int size, double density, bool print) {
 
     for (int i = 0; i < size; i++) {
         for (int j = 0; j < size; j++) {
-            if (i == j) adjMatrix[i][j] = 0;
+            if (i == j)
+                adjMatrix[i][j] = 0;
             else {
                 adjMatrix[i][j] = INF;
                 adjMatrix[j][i] = INF;
@@ -97,8 +100,10 @@ void Graph::generateAnswer(int size, double density, bool print) {
         adjMatrix[chain[i]][chain[i + 1]] = 1;
         adjMatrix[chain[i + 1]][chain[i]] = adjMatrix[chain[i]][chain[i + 1]];
 
-        if (i > 0) answer[chain[i + 1]] = adjMatrix[chain[i]][chain[i + 1]] + answer[chain[i]];
-        else answer[chain[i + 1]] = adjMatrix[chain[i]][chain[i + 1]];
+        if (i > 0)
+            answer[chain[i + 1]] = adjMatrix[chain[i]][chain[i + 1]] + answer[chain[i]];
+        else
+            answer[chain[i + 1]] = adjMatrix[chain[i]][chain[i + 1]];
 
         path[chain[i + 1]] = chain[i];
         edges++;
@@ -107,7 +112,8 @@ void Graph::generateAnswer(int size, double density, bool print) {
     for (int i = 0; i < size; i++) {
         for (int j = 0; j < size; j++) {
             if (i == j) continue;
-            if (i > j) adjMatrix[i][j] = adjMatrix[j][i];
+            if (i > j)
+                adjMatrix[i][j] = adjMatrix[j][i];
             else if (mt() < median && adjMatrix[i][j] == INF) {
                 adjMatrix[i][j] = size + 1'000;
                 edges++;
@@ -132,7 +138,7 @@ void Graph::generateAnswer(int size, double density, bool print) {
             int v = i;
 
             if (i == startingVertex) continue;
-            
+
             while (v != -1) {
                 tempPath.push_back(v);
                 v = path[v];

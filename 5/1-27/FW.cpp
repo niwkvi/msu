@@ -1,8 +1,8 @@
 #include "FW.h"
 
-FW::FW(Graph &graph) : path(graph.graphSize, vector<int>(graph.graphSize)), 
-                       matrix(graph.graphSize, vector<int>(graph.graphSize)), 
-                       distMin(graph.graphSize) {
+FW::FW(Graph &graph)
+    : path(graph.graphSize, vector<int>(graph.graphSize)), matrix(graph.graphSize, vector<int>(graph.graphSize)),
+      distMin(graph.graphSize) {
     graphSize = graph.graphSize;
     startingVertex = graph.startingVertex;
     matrix = graph.adjMatrix;
